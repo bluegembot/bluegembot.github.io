@@ -170,12 +170,24 @@
         </section>
 
         <section>
-          <h2>8. Contact Information</h2>
+          <h2>8. WhatsApp Test App "Intimi"</h2>
+          <p>Our Meta app "Intimi" (app ID 1387653226483451) is used only to develop and test the WhatsApp integration of the Intimi web application. It is not offered to the public.</p>
+          <ul>
+            <li><strong>What we process</strong> - Phone numbers of our own test devices, delivery statuses (sent, delivered, read, failed) and incoming test messages. Message content is not stored, except to recognise the command STOP.</li>
+            <li><strong>Where</strong> - Data is stored in Amazon Web Services in the EU (Frankfurt). Messages are delivered through Meta's WhatsApp Business Platform.</li>
+            <li><strong>How long</strong> - Test data is deleted when testing is finished, and at the latest when the integration moves to Intimi's own business account.</li>
+            <li><strong>Contact</strong> - For questions or deletion requests, <a href="mailto:lucas@intimi.io">lucas@intimi.io</a>.</li>
+          </ul>
+          <p>The statement in section 2.3 that we do not collect phone numbers applies to the Discord bot only.</p>
+        </section>
+
+        <section>
+          <h2>9. Contact Information</h2>
           <p>For privacy-related questions or requests contact support</p>
         </section>
 
         <section>
-          <h2>9. Policy Updates</h2>
+          <h2>10. Policy Updates</h2>
           <p>We may update this Privacy Policy from time to time. Material changes will be announced 30 days in advance through our Discord server and email notifications. Continued use of our service after changes constitutes acceptance of the updated policy.</p>
         </section>
       </main>
