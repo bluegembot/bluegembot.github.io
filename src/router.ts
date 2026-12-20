@@ -50,8 +50,6 @@ const routes = [
     pathToRegexpOptions: { strict: true },
     meta: {
       requiresAuth: false,
-      title: 'BlueGemBot | CS2 CSFloat Listing Tracker',
-      description: 'BlueGemBot tracks CS2 skin listings from CSFloat with fast alerts, blue gem monitoring, and deal discovery.',
       canonical: 'https://www.bluegembot.com/'
     }
   },

@@ -1,10 +1,9 @@
 import type { RouteLocationNormalizedLoaded } from 'vue-router'
 
-const DEFAULT_TITLE = 'BlueGemBot | CS2 CSFloat Listing Tracker'
-const DEFAULT_DESCRIPTION =
-  'BlueGemBot is a CS2 skin listing tracker for CSFloat with Discord alerts, blue gem monitoring, and fast deal discovery.'
+// Capture the homepage metadata before navigation changes it.
+const DEFAULT_TITLE = document.title
+const DEFAULT_DESCRIPTION = document.querySelector<HTMLMetaElement>('meta[name="description"]')?.content ?? ''
 const SITE_URL = 'https://www.bluegembot.com'
-const DEFAULT_IMAGE = `${SITE_URL}/BGBLogo.jpg`
 
 type SeoRouteMeta = {
   title?: string
@@ -50,9 +49,7 @@ export const applyRouteSeo = (route: RouteLocationNormalizedLoaded) => {
   ensureMetaTag('meta[property="og:title"]', { property: 'og:title', content: title })
   ensureMetaTag('meta[property="og:description"]', { property: 'og:description', content: description })
   ensureMetaTag('meta[property="og:url"]', { property: 'og:url', content: canonical })
-  ensureMetaTag('meta[property="og:image"]', { property: 'og:image', content: DEFAULT_IMAGE })
   ensureMetaTag('meta[name="twitter:title"]', { name: 'twitter:title', content: title })
   ensureMetaTag('meta[name="twitter:description"]', { name: 'twitter:description', content: description })
-  ensureMetaTag('meta[name="twitter:image"]', { name: 'twitter:image', content: DEFAULT_IMAGE })
   ensureLinkTag('link[rel="canonical"]', { rel: 'canonical', href: canonical })
 }
