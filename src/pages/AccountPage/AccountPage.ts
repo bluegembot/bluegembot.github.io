@@ -20,7 +20,6 @@ export default defineComponent({
         const chatId = ref("");
         const subscriptionStatus = ref("");
         const subscriptionEndDate = ref("");
-        const wantedSources = ref("")
         const errorMessage = ref("");
         const popupVisible = ref(false);
         const messageType = ref("");
@@ -402,18 +401,6 @@ export default defineComponent({
             importLoading.value = false;
         };
 
-        type UserSettings = {
-            csfloatTracking: boolean;
-            skinportTracking: boolean;
-        };
-
-        const isSubscriptionLoading = ref(false);
-
-        const userSettings = ref<UserSettings>({
-            csfloatTracking: false,
-            skinportTracking: true,
-        });
-
         const openSubscriptionModal = () => {
             isSubscriptionModalOpen.value = true;
         };
@@ -422,28 +409,11 @@ export default defineComponent({
             isSubscriptionModalOpen.value = false;
         };
 
-        const handleSubscriptionSave = async (newSettings: UserSettings) => {
-            isSubscriptionLoading.value = true;
-            try {
-                userSettings.value = { ...newSettings };
-                localStorage.setItem("wantedSources", newSettings.csfloatTracking && newSettings.skinportTracking ? "1"
-                    : newSettings.csfloatTracking ? "3"
-                        : "2"
-                );
-
-                closeSubscriptionModal();
-            } finally {
-                isSubscriptionLoading.value = false;
-            }
-        };
-
-
         onMounted(() => {
             username.value = localStorage.getItem("username") || "";
             chatId.value = localStorage.getItem("chatId") || "";
             subscriptionStatus.value = localStorage.getItem("subscriptionStatus") || "";
             subscriptionEndDate.value = localStorage.getItem("subscriptionEndDate") || "";
-            wantedSources.value = localStorage.getItem("wantedSources") || "";
         });
 
         return {
@@ -473,11 +443,8 @@ export default defineComponent({
             cleanItemName,
             validateImportedSkins,
             isSubscriptionModalOpen,
-            isSubscriptionLoading,
-            userSettings,
             openSubscriptionModal,
             closeSubscriptionModal,
-            handleSubscriptionSave,
             handleAccountMessage
         };
     },

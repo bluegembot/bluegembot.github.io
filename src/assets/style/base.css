@@ -3,11 +3,29 @@
    Pages/components should consume these tokens instead of hardcoded colors. */
 
 :root {
-  /* Brand */
-  --accent-color: #2ed1e1;
-  --accent-strong: #1fb8c4;
-  --accent-soft: rgba(46, 209, 225, 0.12);
-  --accent-glow: rgba(46, 209, 225, 0.35);
+  /* =========================================================
+     BlueGemBot palette — cool-toned dark elevation ladder
+     with a single cyan accent. Dark is the only theme.
+     These nine tokens are the source of truth; the semantic
+     and legacy aliases below all resolve to them.
+  ========================================================= */
+  --bg-base: #101215;      /* page canvas */
+  --bg-section: #16191d;   /* section bands */
+  --surface: #1b1f24;      /* cards */
+  --surface-hi: #21262d;   /* hover / icon wells */
+  --border: #292e35;       /* hairline borders */
+  --border-hi: #39424d;    /* emphasized / hover borders */
+  --accent: #59cdf3;       /* cyan — the ONE accent */
+  --text: #f1f3f5;         /* primary text */
+  --text-muted: #9ca6b2;   /* secondary text */
+
+  /* Accent derivations (single hue only) */
+  --accent-strong: #19bce9;
+  --accent-soft: rgba(52, 214, 255, 0.12);
+  --accent-glow: rgba(52, 214, 255, 0.32);
+  --accent-ink: #031323;   /* text that sits on a solid accent fill */
+
+  /* Tier / status accents (used sparingly, never as page-level fills) */
   --gold: #e1be18;
   --elite: #dd2524;
   --success: #4caf50;
@@ -15,70 +33,59 @@
   --danger: #dc3545;
   --danger-strong: #c82333;
 
-  /* Neutral ramps (legacy names kept for compatibility) */
-  --vt-c-white: #ffffff;
-  --vt-c-white-soft: #f8f8f8;
-  --vt-c-white-mute: #f2f2f2;
-  --vt-c-black: #0b1220;
-  --vt-c-black-soft: #101a2e;
-  --vt-c-black-mute: #16233c;
-  --vt-c-indigo: #2c3e50;
+  /* Semantic aliases → palette (app-wide single source) */
+  --color-background: var(--bg-base);
+  --color-background-soft: var(--bg-section);
+  --color-background-mute: var(--surface);
+  --color-border: var(--border);
+  --color-border-hover: var(--border-hi);
+  --color-heading: var(--text);
+  --color-text: var(--text);
 
-  /* Light mode semantic colors (default) */
-  --color-background: #f4f7fb;
-  --color-background-soft: #ffffff;
-  --color-background-mute: #e9eef6;
-  --color-border: rgba(30, 41, 59, 0.12);
-  --color-border-hover: rgba(30, 41, 59, 0.28);
-  --color-heading: #0f172a;
-  --color-text: #1e293b;
+  --accent-color: var(--accent);
 
   /* Legacy aliases still referenced across pages */
-  --bg-light: #ffffff;
-  --bg-lighter: #ffffff;
-  --bg-darker: #e2e8f0;
-  --text-dark: #1e293b;
-  --text-light: #1e293b;
-  --text-gray-light: #5b6b81;
-  --text-gray: #5b6b81;
+  --bg-light: var(--surface);
+  --bg-lighter: var(--surface-hi);
+  --bg-darker: var(--bg-base);
+  --text-dark: var(--text);
+  --text-light: var(--text);
+  --text-gray-light: var(--text-muted);
+  --text-gray: var(--text-muted);
   --section-gap: 160px;
 
-  /* Shape & depth */
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
-  --shadow-sm: 0 1px 3px rgba(2, 8, 23, 0.08);
-  --shadow-md: 0 8px 24px rgba(2, 8, 23, 0.1);
-  --shadow-lg: 0 22px 45px rgba(2, 8, 23, 0.16);
+  /* Shape — one small radius scale (no arbitrary pill/card mixing) */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 10px;
+  --radius-pill: 7px;
+
+  /* Spacing — 8px scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+
+  /* Depth (tuned for a dark canvas) */
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 4px 16px #02061026;
+  --shadow-lg: 0 22px 45px rgba(0, 0, 0, 0.5);
 
   /* Typography */
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
     Oxygen, Ubuntu, Cantarell, sans-serif;
+  --font-condensed: var(--font-sans);
   --font-mono: 'JetBrains Mono', 'Courier New', Consolas, monospace;
 }
 
-/* Dark mode — applied via .dark-mode class on <body> (default for the site) */
-body.dark-mode {
-  --color-background: #0b1220;
-  --color-background-soft: #101a2e;
-  --color-background-mute: #16233c;
-  --color-border: rgba(148, 163, 184, 0.16);
-  --color-border-hover: rgba(148, 163, 184, 0.35);
-  --color-heading: #f1f5f9;
-  --color-text: #cbd5e1;
-
-  --bg-light: #101a2e;
-  --bg-lighter: #16233c;
-  --bg-darker: #070d18;
-  --text-dark: #e2e8f0;
-  --text-light: #e2e8f0;
-  --text-gray-light: #94a3b8;
-  --text-gray: #94a3b8;
-
-  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.4);
-  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.35);
-  --shadow-lg: 0 22px 45px rgba(0, 0, 0, 0.45);
-}
+/* Dark is the only theme. The .dark-mode class is still applied on <body>
+   (see index.html) so component-scoped `body.dark-mode` overrides keep working;
+   all values now resolve to the single ladder defined in :root above. */
 
 *,
 *::before,
@@ -103,8 +110,10 @@ body {
 
 h1, h2, h3, h4, h5, h6 {
   color: var(--color-heading);
+  font-family: var(--font-condensed);
   font-weight: 700;
-  line-height: 1.2;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
 }
 
 strong, b {
@@ -139,14 +148,14 @@ strong, b {
 
 *::-webkit-scrollbar-thumb {
   background: var(--color-border-hover);
-  border-radius: 999px;
+  border-radius: 7px;
 }
 
 /* Shared page title used across dashboard/account/auth pages */
 .main-title {
-  text-align: center;
+  text-align: left;
   color: var(--color-heading);
-  font-size: 2.25rem;
+  font-size: clamp(1.65rem, 3vw, 2rem);
   font-weight: 800;
   letter-spacing: -0.02em;
 }
@@ -157,3 +166,8 @@ strong, b {
   border-radius: var(--radius-sm);
   font-weight: 500;
 }
+
+:root { --layout: min(1180px, 90%); }
+button, input, select, textarea { font-family: inherit; }
+button { cursor: pointer; }
+h1, h2, h3 { letter-spacing: -.035em; }

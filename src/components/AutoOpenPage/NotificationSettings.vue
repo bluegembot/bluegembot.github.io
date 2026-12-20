@@ -2,7 +2,7 @@
   <div class="settings-section">
     <div class="settings-header" @click="toggleSettings">
       <div class="settings-title">
-        <span class="settings-icon">⚙️</span>
+        <span class="settings-icon"><i class="fa-solid fa-gear" aria-hidden="true"></i></span>
         <span>Notification Settings</span>
       </div>
       <span class="settings-toggle-icon" :class="{ 'rotated': showSettings }">▼</span>
@@ -193,14 +193,14 @@ export default {
 /* Settings Section */
 .settings-section {
   margin: 30px 0;
-  border: 2px solid #e9ecef;
-  border-radius: 12px;
-  background: #f8f9fa;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--bg-section);
   overflow: hidden;
 }
 
 .settings-header {
-  background: #343a40;
+  background: var(--surface);
   padding: 15px 20px;
   display: flex;
   justify-content: space-between;
@@ -210,7 +210,7 @@ export default {
 }
 
 .settings-header:hover {
-  background: #495057;
+  background: var(--surface-hi);
 }
 
 .settings-title {
@@ -246,14 +246,14 @@ export default {
 
 .setting-group h3 {
   margin: 0 0 8px 0;
-  color: #343a40;
+  color: var(--text);
   font-size: 18px;
   font-weight: 600;
 }
 
 .setting-description {
   margin: 0 0 20px 0;
-  color: #6c757d;
+  color: var(--text-muted);
   font-size: 14px;
 }
 
@@ -270,9 +270,9 @@ export default {
   align-items: center;
   justify-content: space-between;
   padding: 15px 20px;
-  border: 2px solid #e9ecef;
-  border-radius: 8px;
-  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
   transition: all 0.2s ease;
   min-height: 50px;
 }
@@ -284,7 +284,7 @@ export default {
 
 .sound-option.selected {
   border-color: #2196F3;
-  background: #e3f2fd;
+  background: var(--accent-soft);
 }
 
 /* Improved label alignment */
@@ -307,7 +307,7 @@ export default {
 
 .sound-name {
   font-weight: 500;
-  color: #343a40;
+  color: var(--text);
   line-height: 1.4;
   flex: 1;
 }
@@ -318,7 +318,7 @@ export default {
   border: 1px solid #2196F3;
   background: #2196F3;
   color: white;
-  border-radius: 6px;
+  border-radius: var(--radius-lg);
   cursor: pointer;
   font-size: 12px;
   font-weight: 500;
@@ -353,14 +353,14 @@ export default {
 
 .volume-control label {
   font-weight: 500;
-  color: #343a40;
+  color: var(--text);
   font-size: 14px;
 }
 
 .volume-slider {
   width: 100%;
   height: 6px;
-  border-radius: 3px;
+  border-radius: var(--radius-lg);
   background: #e9ecef;
   outline: none;
   cursor: pointer;

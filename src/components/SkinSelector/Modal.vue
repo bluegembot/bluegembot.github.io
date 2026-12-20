@@ -49,7 +49,7 @@ export default {
 .modal {
   background: white;
   padding: 20px;
-  border-radius: 8px;
+  border-radius: var(--radius-lg);
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
   text-align: center;
   max-width: 400px;
@@ -65,7 +65,7 @@ export default {
   background: #007bff;
   color: white;
   border: none;
-  border-radius: 5px;
+  border-radius: var(--radius-lg);
   cursor: pointer;
 }
 

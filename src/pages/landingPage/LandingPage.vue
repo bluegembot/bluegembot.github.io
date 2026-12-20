@@ -1,257 +1,238 @@
 <template>
-  <div class="landing-page" ref="pageRoot">
-    <div class="scroll-progress" aria-hidden="true"></div>
+  <div class="landing-page">
     <Navbar
-        :rightItems="[
-        { name: 'Login', path: '/login' },
+      :rightItems="[
+        { name: 'Log in', path: '/login' },
         { name: 'Register', path: '/register' }
       ]"
-    />
-    <section id="hero" ref="hero">
-      <div class="content-wrapper hero-content">
-        <h1>Let CS2 skin listings come to you</h1>
-        <p>BlueGemBot is a free, instant, and customizable Skinport and CSFloat listing tracker made for traders, collectors, and deal snipers.</p>
-        <div class="hero-actions">
-          <router-link to="/register" class="hero-btn hero-btn-primary">Get started free</router-link>
-          <a href="#top-deals" class="hero-btn hero-btn-secondary">See today's top deals</a>
-        </div>
-        <p class="hero-hint">No password needed: register through Discord in under a minute.</p>
+    >
+      <div class="section-links">
+        <a href="#top-deals">Top deals</a>
+        <a href="#features">How it works</a>
+        <a href="https://discord.com/invite/kWGfK6St4m" target="_blank" rel="noopener noreferrer">
+          <font-awesome-icon :icon="['fab', 'discord']" /> Discord
+        </a>
       </div>
-      <a href="#features" class="scroll-cue" aria-label="Scroll down to features">
-        <span class="scroll-cue-chevron" aria-hidden="true"></span>
-      </a>
-    </section>
+    </Navbar>
 
-    <section id="features" ref="features" class="fade-section">
-      <div class="content-wrapper">
-        <h2 class="sr-only">Why traders use BlueGemBot</h2>
-        <div class="features">
-          <div class="feature-card fast stagger-item" style="--reveal-index: 0">
-            <span class="feature-emoji" aria-hidden="true">⚡</span>
-            <h3 class="feature-title">Lightning Fast</h3>
-            <p>Track new CS2 listings with Discord alerts and an integrated auto-opener built for fast reactions when profitable deals appear.</p>
-          </div>
-          <div class="feature-card secure stagger-item" style="--reveal-index: 1">
-            <span class="feature-emoji" aria-hidden="true">🛡️</span>
-            <h3 class="feature-title">Secure by Design</h3>
-            <p>Login and registration tokens are managed through your Discord DMs with BlueGemBot, so you can avoid passwords and third-party logins.</p>
-          </div>
-          <div class="feature-card profitable stagger-item" style="--reveal-index: 2">
-            <span class="feature-emoji" aria-hidden="true">💰</span>
-            <h3 class="feature-title">Profitable</h3>
-            <p>Use float, pattern, pricing, and discount signals to spot blue gem and other underpriced CS2 skin opportunities faster.</p>
+    <main class="content-wrapper">
+      <section class="intro">
+        <div class="intro-copy">
+          <h1>CS2 skin alerts on Discord</h1>
+          <p>
+            Pick a skin and set your float range. BlueGemBot checks new CSFloat listings and
+            messages you when one matches.
+          </p>
+          <div class="intro-links">
+            <router-link to="/register">Start tracking for free</router-link>
+            <a href="#features">How it works</a>
           </div>
         </div>
-      </div>
-    </section>
-
-    <section id="top-deals" ref="video" class="fade-section top-deals-section">
-      <div class="top-deals-heading">
-        <div class="top-deals-title-row">
-          <h2 class="top-deals-title">Today's top 10 deals</h2>
-          <span class="live-pill"><span class="live-dot" aria-hidden="true"></span>Live</span>
+        <figure class="alert-example">
+          <figcaption>
+            Example Discord alert
+            <a :href="alertScreenshot" target="_blank" rel="noopener noreferrer">
+              View full message <ArrowUpRight :size="14" aria-hidden="true" />
+            </a>
+          </figcaption>
+          <div class="message">
+            <img class="bot-avatar" src="@/assets/BGBLogo.jpg" alt="" />
+            <div>
+              <div class="message-header">
+                <strong>BlueGemBot</strong>
+                <span>APP</span>
+                <time datetime="2026-12-17T17:17">12/17/26, 5:17 PM</time>
+              </div>
+              <p>🔥 New CSFloat listing found:</p>
+              <p>📌 Skin: AWP | Queen's Gambit</p>
+              <p>PATTERN: 527</p>
+              <p>💹 Wear: 0.1254</p>
+              <p>❗ Price: $86.72</p>
+              <p>❕ Predicted price: $88.25</p>
+              <p>📊 Discount: -1.73% | €1.53</p>
+            </div>
+          </div>
+        </figure>
+      </section>
+      <section id="top-deals">
+        <header class="deal-heading">
+          <h2>Today’s top 10 deals</h2>
+        </header>
+        <div class="deal-tools">
+          <span class="market-label">CSFloat listings</span>
+          <label class="mobile-sort">
+            <ArrowUpDown :size="16" />
+            <select
+              aria-label="Sort deals"
+              :value="order ? order + (ascending ? '-asc' : '-desc') : ''"
+              @change="setMobileOrder"
+            >
+              <option value="">Default order</option>
+              <template v-for="column in sortColumns" :key="column.key">
+                <option :value="column.key + '-desc'">{{ column.label }} ↓</option>
+                <option :value="column.key + '-asc'">{{ column.label }} ↑</option>
+              </template>
+            </select>
+          </label>
+          <span class="last-refresh" role="status">{{
+            isLoadingDeals ? 'Checking listings…' : updatedAt ? 'Updated ' + updatedAt : ''
+          }}</span>
+          <button
+            class="refresh"
+            title="Refresh deals"
+            aria-label="Refresh deals"
+            :disabled="isLoadingDeals"
+            @click="fetchTopDeals"
+          >
+            <RefreshCw :size="16" />
+          </button>
         </div>
-        <p class="top-deals-subtitle">Powered by BlueGemBot™</p>
-      </div>
-
-      <div class="content-wrapper" id="top-ten-deals-wrapper">
-        <table id="top-ten-deals-table">
-
-        <thead>
-          <tr>
-            <th>#</th>
-            <th></th>
-            <th>Item</th>
-            <th>Condition</th>
-            <th>Base price</th>
-            <th>Deal price</th>
-            <th>Discount</th>
-            <th>Spotted</th>
-          </tr>
-        </thead>
-
-          <tbody>
-            <template v-if="isLoadingDeals">
-              <tr v-for="n in 10" :key="`skeleton-${n}`" class="skeleton-row" aria-hidden="true">
-                <td v-for="cell in 8" :key="cell"><span class="skeleton-bar"></span></td>
+        <p v-if="failed && visibleDeals.length" role="status" class="refresh-warning">
+          Refresh failed. Showing previous results.
+          <button @click="fetchTopDeals">Try again</button>
+        </p>
+        <div id="top-ten-deals-wrapper">
+          <table id="top-ten-deals-table">
+            <thead>
+              <tr>
+                <th colspan="2">Skin</th>
+                <th>Market</th>
+                <th>Condition</th>
+                <th
+                  v-for="column in sortColumns"
+                  :key="column.key"
+                  :aria-sort="
+                    order === column.key ? (ascending ? 'ascending' : 'descending') : 'none'
+                  "
+                >
+                  <button @click="sortBy(column.key)">
+                    {{ column.label }}
+                    <ArrowUp v-if="order === column.key && ascending" :size="13" />
+                    <ArrowDown v-else-if="order === column.key" :size="13" />
+                    <ArrowUpDown v-else :size="12" />
+                  </button>
+                </th>
+                <th aria-label="Open listing"></th>
               </tr>
-            </template>
+            </thead>
+            <tbody>
+              <template v-if="isLoadingDeals">
+                <tr v-for="n in 10" :key="`skeleton-${n}`" class="skeleton-row" aria-hidden="true">
+                  <td v-for="cell in 9" :key="cell"><span class="skeleton-bar"></span></td>
+                </tr>
+              </template>
 
-            <template v-else>
-              <tr
-                v-for="(deal, index) in topDeals"
-                :key="`${deal.source}-${deal.externalId}`"
-                class="top-deal-row stagger-item"
-                :style="{ '--reveal-index': index }"
-                role="link"
-                tabindex="0"
-                @click="openDeal(deal.itemUrl)"
-                @keydown.enter.prevent="openDeal(deal.itemUrl)"
-                @keydown.space.prevent="openDeal(deal.itemUrl)"
-              >
-                <td data-label="Rank">
-                  <span class="rank-badge" :class="`rank-${index + 1}`">{{ index + 1 }}</span>
-                </td>
-
-                <td data-label="Item">
-                  <a
-                    :href="deal.itemUrl"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    @click.prevent.stop="openDeal(deal.itemUrl)"
-                  >
-                    <img
-                      :src="deal.imageUrl || skinPlaceholder"
-                      @error="onImageError"
-                      :alt="deal.name"
-                      class="top-ten-deal-item-image"
-                    >
-                  </a>
-                </td>
-
-                <td data-label="Skin">
-                  <a
-                    :href="deal.itemUrl"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    @click.prevent.stop="openDeal(deal.itemUrl)"
-                  >
-                    {{ deal.name }}
-                  </a>
-                  <span class="deal-source" :class="deal.source.toLowerCase()">{{ deal.source }}</span>
-                </td>
-
-                <td data-label="Condition">
-                  <span class="condition-chip">{{ getConditionFromFloat(deal.float) }}</span>
-                </td>
-
-                <td data-label="Base Price">
-                  <span class="base-price">{{ formatPrice(deal.itemPrice) }}</span>
-                </td>
-
-                <td data-label="Deal Price">
-                  <span class="deal-price-stack">
-                    <span class="deal-price">{{ formatPrice(deal.salePrice) }}</span>
-                    <span v-if="formatSavings(deal)" class="deal-savings">{{ formatSavings(deal) }}</span>
-                  </span>
-                </td>
-
-                <td data-label="Discount">
-                  <span class="discount-pill" :class="getDiscountHeatClass(deal.discountPercentage)">
-                    <span v-if="getDiscountHeatClass(deal.discountPercentage) === 'heat-blazing'" aria-hidden="true">🔥</span>
+              <template v-else>
+                <tr
+                  v-for="deal in visibleDeals"
+                  :key="`${deal.source}-${deal.externalId}`"
+                  class="top-deal-row"
+                  role="link"
+                  tabindex="0"
+                  @click="openDeal(deal.itemUrl)"
+                  @keydown.enter.prevent="openDeal(deal.itemUrl)"
+                  @keydown.space.prevent="openDeal(deal.itemUrl)"
+                >
+                  <td class="thumbnail">
+                    <img :src="deal.imageUrl || skinPlaceholder" @error="onImageError" alt="" />
+                  </td>
+                  <td class="deal-name">
+                    <a :href="deal.itemUrl" target="_blank" rel="noopener noreferrer" @click.stop>
+                      <span v-if="deal.name.includes(' | ')">{{ deal.name.split(' | ')[0] }}</span>
+                      {{ deal.name.split(' | ').slice(-1)[0] }}
+                    </a>
+                  </td>
+                  <td class="deal-source">{{ deal.source }}</td>
+                  <td class="wear">
+                    {{ getConditionFromFloat(deal.float) }}
+                    <small v-if="deal.float != null">{{ deal.float.toFixed(5) }}</small>
+                  </td>
+                  <td class="base-price">{{ formatPrice(deal.itemPrice) }}</td>
+                  <td class="deal-price">{{ formatPrice(deal.salePrice) }}</td>
+                  <td class="discount" :title="formatSavings(deal)">
                     {{ formatDiscount(deal.discountPercentage) }}
-                  </span>
-                </td>
+                  </td>
+                  <td class="date">{{ formatDealDate(deal.timestamp) }}</td>
+                  <td class="open"><ArrowUpRight :size="16" /></td>
+                </tr>
 
-                <td data-label="Date">{{ formatDealDate(deal.timestamp) }}</td>
-              </tr>
-
-              <tr v-if="topDeals.length === 0" class="empty-deals-row">
-                <td colspan="8">
-                  <span class="empty-deals-message">💤 No deals available right now — check back soon.</span>
-                </td>
-              </tr>
-            </template>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <section id="testimonials" ref="testimonials" class="fade-section">
-      <div class="content-wrapper">
-        <h2 class="testimonial-title">Words from our subscribers</h2>
-        <div class="testimonial-grid">
-          <div class="testimonial-card stagger-item" style="--reveal-index: 0">
-            <p class="testimonial-text">"This service has completely transformed the way I snipe deals. <br> The efficiency gains are remarkable."</p>
-            <p class="testimonial-author">- @OG_MUDBONE69_ | BlueGemBot subscriber</p>
-          </div>
-          <div class="testimonial-card stagger-item" style="--reveal-index: 1">
-            <p class="testimonial-text">"Setting up my account was smooth, and the notifications are immediate. Highly recommended!"</p>
-            <p class="testimonial-author">- @lars2786 | BlueGemBot subscriber</p>
-          </div>
+                <tr v-if="!visibleDeals.length" class="empty-deals-row">
+                  <td colspan="9">
+                    <div role="status">
+                      <Radio :size="24" />
+                      <strong>{{
+                        failed ? 'Couldn’t load the latest deals' : 'No deals available right now'
+                      }}</strong>
+                      <button v-if="failed" @click="fetchTopDeals">Try again</button>
+                      <span v-else>Check back soon for new listings.</span>
+                    </div>
+                  </td>
+                </tr>
+              </template>
+            </tbody>
+          </table>
         </div>
+      </section>
+    </main>
+    <section id="features" class="content-wrapper">
+      <h2>How to set up alerts</h2>
+      <div>
+        <h3>Register through Discord</h3>
+        <p>
+          Join the <a href="https://discord.com/invite/kWGfK6St4m">BlueGemBot Discord</a> and send
+          the bot <code>/register</code> in a direct message. Enter the six-digit code on the
+          <router-link to="/register">registration page</router-link>. When you come back, send
+          <code>/login</code> for a new sign-in token.
+        </p>
+        <h3>Choose a skin and its condition</h3>
+        <p>
+          Search for the finish you want and set a float range. For example, to track Minimal Wear
+          listings for an AK-47 | Case Hardened, set the range from 0.07 to just below 0.15.
+        </p>
+        <h3>Get notified on Discord</h3>
+        <p>
+          When a CSFloat listing matches, BlueGemBot sends you a link. You can also enable the
+          auto-opener to open matching listings in your browser.
+        </p>
       </div>
     </section>
-
-    <section id="socials" ref="socials" class="fade-section">
-      <div class="content-wrapper">
-        <h2>Get started with BlueGemBot for free</h2>
-        <div class="social-links">
-          <router-link to="/register" class="social-link register-cta">
-            <span>Create your account</span>
-          </router-link>
-          <a href="https://discord.com/invite/kWGfK6St4m" class="social-link discord" target="_blank" rel="noopener noreferrer">
-            <font-awesome-icon :icon="['fab', 'discord']" class="social-icon" />
-            <span>Join our Discord</span>
-          </a>
-          <a href="https://www.youtube.com/@muxeyy" class="social-link youtube" target="_blank" rel="noopener noreferrer">
-            <font-awesome-icon :icon="['fab', 'youtube']" class="social-icon" />
-            <span>Watch on YouTube</span>
-          </a>
-        </div>
+    <section class="community content-wrapper">
+      <h2>From the community</h2>
+      <div>
+        <blockquote>
+          “Setting up my account was smooth, and the notifications are immediate. Highly
+          recommended!”
+        </blockquote>
+        <p>@lars2786 · BlueGemBot subscriber</p>
+        <a href="https://discord.com/invite/kWGfK6St4m"
+          ><font-awesome-icon :icon="['fab', 'discord']" /> Join the Discord</a
+        >
       </div>
     </section>
-
   </div>
-  <footer id="footer" class="footer-section">
+  <footer id="footer">
     <div class="content-wrapper">
-      <div class="footer-content">
-        <div class="footer-column">
-          <h4>BlueGemBot</h4>
-          <p>BlueGemBot is a CS2 skin listing tracker for Skinport and CSFloat, built for blue gem searches, fast alerts, and profitable deal discovery.</p>
-          <p class="api-disclaimer">🔗 Connects to publicly available APIs - no scraping or automated website actions</p>
-        </div>
-
-        <div class="footer-column">
-          <h4>Legal</h4>
-          <ul class="footer-links">
-            <li><router-link to="/TOS">Terms of Service</router-link></li>
-            <li><router-link to="/privacy">Privacy Policy</router-link></li>
-            <li><router-link to="/refunds">Refund Policy</router-link></li>
-            <li><router-link to="/cancellation">Cancellation Policy</router-link></li>
-          </ul>
-        </div>
-
-        <div class="footer-column">
-          <h4>Customer Support</h4>
-          <div class="support-info">
-            <div class="support-item">
-              <span class="support-icon">📧</span>
-              <div>
-                <strong>Email Support</strong>
-                <a href="mailto:bluegembot@gmail.com" class="support-email">bluegembot@gmail.com</a>
-              </div>
-            </div>
-            <div class="support-item">
-              <span class="support-icon">💬</span>
-              <div>
-                <strong>Discord Support</strong>
-                <a href="https://discord.gg/RtV4zggY26" target="_blank" class="support-link">Create a ticket</a>
-              </div>
-            </div>
-            <div class="business-hours">
-              <small>🕒 Response usually within 24 hours on work days</small>
-            </div>
-          </div>
-        </div>
-
-        <div class="footer-column">
-          <h4>Connect</h4>
-          <div class="footer-socials">
-            <a href="https://discord.com/invite/kWGfK6St4m" target="_blank" rel="noopener noreferrer" title="Join Discord">
-              <font-awesome-icon :icon="['fab', 'discord']" />
-            </a>
-            <a href="https://www.youtube.com/@muxeyy" target="_blank" rel="noopener noreferrer" title="YouTube Channel">
-              <font-awesome-icon :icon="['fab', 'youtube']" />
-            </a>
-          </div>
-        </div>
-      </div>
-
+      <nav aria-label="Support">
+        <a href="mailto:bluegembot@gmail.com">bluegembot@gmail.com</a>
+        <a href="https://discord.gg/RtV4zggY26">Discord support</a>
+        <a href="https://www.youtube.com/@muxeyy">YouTube</a>
+      </nav>
+      <nav aria-label="Legal">
+        <router-link to="/TOS">Terms of service</router-link>
+        <router-link to="/privacy">Privacy</router-link>
+        <router-link to="/refunds">Refunds</router-link>
+        <router-link to="/cancellation">Cancellation</router-link>
+      </nav>
       <div class="footer-bottom">
-        <p>&copy; 2025 BlueGemBot/ KAAS Software Solutions. All rights reserved.</p>
-        <p class="disclaimer">BlueGemBot connects to publicly available APIs and does not perform scraping or automated actions on websites.</p>
-        <p class="trademark-disclaimer">BlueGemBot is not affiliated with Skinport GmbH or CSFloat. Skinport is a trademark of Skinport GmbH.</p>
+        <p>
+          &copy; {{ new Date().getFullYear() }} BlueGemBot / KAAS Software Solutions. All rights
+          reserved.
+        </p>
+        <p class="disclaimer">
+          BlueGemBot connects to publicly available APIs and does not perform scraping or automated
+          actions on websites.
+        </p>
+        <p class="trademark-disclaimer">BlueGemBot is not affiliated with CSFloat.</p>
         <p class="trademark-disclaimer">BlueGemBot is not affiliated with Valve corp / Steam.</p>
       </div>
     </div>
@@ -259,16 +240,24 @@
 </template>
 
 <script lang="ts">
-import { defineComponent } from 'vue';
-import './LandingPage.css';
-import { initLandingPage } from './LandingPage';
-import {FontAwesomeIcon} from "@fortawesome/vue-fontawesome";
+import { defineComponent } from 'vue'
+import alertScreenshot from '@/assets/discord-alert.png'
+import { initLandingPage } from './LandingPage'
+import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
+import { ArrowDown, ArrowUp, ArrowUpDown, ArrowUpRight, Radio, RefreshCw } from '@lucide/vue'
 
 export default defineComponent({
   name: 'LandingPage',
-  components: {FontAwesomeIcon},
-  setup() {
-    return initLandingPage();
-  }
-});
+  components: {
+    FontAwesomeIcon,
+    ArrowDown,
+    ArrowUp,
+    ArrowUpDown,
+    ArrowUpRight,
+    Radio,
+    RefreshCw
+  },
+  setup: () => ({ ...initLandingPage(), alertScreenshot })
+})
 </script>
+<style scoped src="./LandingPage.css"></style>

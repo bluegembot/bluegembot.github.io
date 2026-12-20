@@ -50,8 +50,8 @@ const routes = [
     pathToRegexpOptions: { strict: true },
     meta: {
       requiresAuth: false,
-      title: 'BlueGemBot | CS2 Skinport & CSFloat Listing Tracker',
-      description: 'BlueGemBot tracks CS2 skin listings from Skinport and CSFloat with fast alerts, blue gem monitoring, and deal discovery.',
+      title: 'BlueGemBot | CS2 CSFloat Listing Tracker',
+      description: 'BlueGemBot tracks CS2 skin listings from CSFloat with fast alerts, blue gem monitoring, and deal discovery.',
       canonical: 'https://www.bluegembot.com/'
     }
   },
@@ -105,7 +105,7 @@ router.beforeEach(async (to, from, next) => {
     localStorage.setItem('chatId', authData.chatId)
     localStorage.setItem('subscriptionStatus', authData.subscriptionStatus)
     localStorage.setItem('subscriptionEndDate', authData.subscriptionEndDate)
-    localStorage.setItem('wantedSources', authData.wantedSources)
+    localStorage.setItem('wantedSources', String(authData.wantedSources ?? ''))
     if (to.path === '/register' || to.path === '/login') {
       return next('/dashboard'); // Redirect if logged in
     }

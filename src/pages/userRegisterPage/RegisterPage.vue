@@ -1,51 +1,48 @@
 <template>
   <section class="auth-page">
-    <Navbar
-        :rightItems="[
-        { name: 'Login', path: '/login' }
-      ]"
-    />
+    <Navbar :rightItems="[{ name: 'Login', path: '/login' }]" />
     <main>
-      <div class="logo-container">
-        <div class="logo-circle">
-          <img src="@/assets/BGBLogo.jpg" alt="BGB Logo" class="logo-img" />
-        </div>
-      </div>
-      <h2 class="main-title">Register yourself</h2>
+      <h1 class="main-title">Create your account</h1>
 
+      <p>
+        Send "/register" to
+        <a href="https://discord.gg/kWGfK6St4m" target="_blank" rel="noopener noreferrer"
+          >BlueGemBot on Discord</a
+        >
+        for your one-time password.
+      </p>
       <form class="registration-form" @submit.prevent="handleSubmit">
         <fieldset>
           <div class="form-group">
             <label for="userName">Username</label>
             <input
-                type="text"
-                id="userName"
-                maxlength="25"
-                v-model="form.userName"
-                required
-                placeholder="Enter username"
+              type="text"
+              id="userName"
+              maxlength="25"
+              v-model="form.userName"
+              required
+              placeholder="Enter username"
             />
           </div>
 
           <div class="form-group">
-            <label for="OTP">Your OTP</label>
+            <label for="OTP">One-time password</label>
             <input
-                type="password"
-                id="OTP"
-                v-model="form.OTP"
-                required
-                placeholder="Enter OTP"
-                pattern="\d{6}"
-                minlength="6"
-                maxlength="6"
+              type="password"
+              id="OTP"
+              v-model="form.OTP"
+              required
+              placeholder="Enter six-digit code"
+              pattern="\d{6}"
+              minlength="6"
+              maxlength="6"
             />
           </div>
 
           <button type="submit" class="register-button">Register</button>
-          <p>Send "/register" to <a href="https://discord.gg/kWGfK6St4m" target="_blank" rel="noopener noreferrer">the BGB discord bot</a> for your one time password.</p>
-          <p>Already have an account? <router-link to="/login">Login</router-link></p>
 
-          <!-- Alert message for password mismatch -->
+          <p>Already have an account? <router-link to="/login">Log in</router-link></p>
+
           <p v-if="errorMessage" class="error-message">{{ errorMessage }}</p>
         </fieldset>
       </form>

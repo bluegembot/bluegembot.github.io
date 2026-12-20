@@ -5,8 +5,8 @@
   font-size: 28px;
   color: var(--color-heading);
   margin: 30px 0 20px;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  text-transform: none;
+  letter-spacing: -.035em;
   font-weight: 800;
 }
 
@@ -222,18 +222,19 @@
   text-align: center;
   transition: transform 0.3s ease, box-shadow 0.3s ease;
   min-width: 0;
+  border:1px solid var(--border);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .subscriptions-page .grid-item:hover {
-    transform: translateY(-6px);
+    background: var(--surface);
     cursor: pointer;
   }
 }
 
 .subscription-image {
-  width: 100px;
-  height: 100px;
+  width: 70px;
+  height: 70px;
   margin-bottom: 15px;
   border-radius: var(--radius-md);
   object-fit: cover;
@@ -290,7 +291,7 @@
   align-items: center;
   justify-content: center;
   padding: 10px 22px;
-  border-radius: 999px;
+  border-radius: var(--radius-sm);
   max-width: fit-content;
   user-select: none;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
@@ -304,7 +305,7 @@
   margin: 0;
   font-size: 15px;
   font-weight: 800;
-  text-transform: uppercase;
+  text-transform: none;
   letter-spacing: 0.06em;
 }
 
@@ -312,7 +313,7 @@
   display: inline-flex;
   padding: 0.6rem 1.1rem;
   align-items: center;
-  border-radius: 999px;
+  border-radius: var(--radius-sm);
   max-width: fit-content;
   user-select: none;
   transition: transform 0.2s ease;
@@ -326,7 +327,7 @@
   margin: 0;
   font-size: 15px;
   font-weight: 800;
-  text-transform: uppercase;
+  text-transform: none;
   letter-spacing: 0.05em;
 }
 
@@ -370,7 +371,7 @@
 .get-subscription-button.goldBorder,
 .get-subscription-button-in-popup.basicBorder,
 .get-subscription-button-in-popup.goldBorder {
-  border-radius: 999px;
+  border-radius: var(--radius-sm);
 }
 
 /* =========================

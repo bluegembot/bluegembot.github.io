@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <div class="account-page">
     <Navbar
         :leftItems="[
         { name: 'Track new skin', path: '/skinSelector' },
@@ -107,10 +107,7 @@
       <SubscriptionsModal
           :visible="isSubscriptionModalOpen"
           title="Manage your account"
-          :settings="userSettings"
-          :isLoading="isSubscriptionLoading"
           @close="closeSubscriptionModal"
-          @save="handleSubscriptionSave"
           @message="handleAccountMessage"
       />
     </main>
@@ -119,4 +116,4 @@
 
 <script lang="ts" src="./AccountPage.ts"></script>
 
-<style src="./AccountPage.css"></style>
+<style scoped src="./AccountPage.css"></style>

@@ -115,7 +115,7 @@ const redirectToCheckout = async () => {
 
 .checkout-container {
   background: white;
-  border-radius: 16px;
+  border-radius: var(--radius-lg);
   padding: 32px;
   box-shadow: 0 4px 25px rgba(0, 0, 0, 0.08);
 }
@@ -157,7 +157,7 @@ const redirectToCheckout = async () => {
 
 .plan-card {
   border: 2px solid #4f46e5;
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   padding: 24px;
   background: #f8faff;
   box-shadow: 0 8px 25px rgba(79, 70, 229, 0.15);
@@ -205,7 +205,7 @@ const redirectToCheckout = async () => {
   background-color: #f3f4f6;
   color: #374151;
   padding: 4px 8px;
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   font-size: 11px;
   font-weight: 500;
   text-transform: uppercase;
@@ -217,7 +217,7 @@ const redirectToCheckout = async () => {
   color: white;
   border: none;
   padding: 18px 32px;
-  border-radius: 8px;
+  border-radius: var(--radius-lg);
   cursor: pointer;
   font-size: 16px;
   width: 100%;
@@ -242,7 +242,7 @@ const redirectToCheckout = async () => {
 .message {
   margin-top: 24px;
   padding: 16px;
-  border-radius: 8px;
+  border-radius: var(--radius-lg);
   text-align: center;
   font-weight: 500;
 }

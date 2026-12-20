@@ -12,7 +12,7 @@
               type="button"
               class="cancel-subscription-btn"
               @click="handleCancelSubscription"
-              :disabled="isLoading"
+              :disabled="internalLoading"
           >
             Cancel subscription
           </button>
@@ -21,7 +21,7 @@
               type="button"
               class="delete-account-btn"
               @click="handleDeleteAccount"
-              :disabled="isLoading"
+              :disabled="internalLoading"
           >
             Delete account
           </button>
@@ -46,39 +46,18 @@ export default {
   props: {
     visible: {type: Boolean, default: false},
     title: {type: String, default: "Settings"},
-    settings: {
-      type: Object,
-      default: () => ({
-        csfloatTracking: false,
-        skinportTracking: true,
-      }),
-    },
-    isLoading: {type: Boolean, default: false},
   },
-  emits: ["close", "save", "message"],
+  emits: ["close", "message"],
   data() {
     return {
-      localSettings: {...this.settings},
       csrfToken: "",
       internalLoading: false,
       errorMessage: "",
     };
   },
-  computed: {
-    loading() {
-      return this.isLoading || this.internalLoading;
-    },
-  },
   watch: {
-    settings: {
-      handler(newSettings) {
-        this.localSettings = {...newSettings};
-      },
-      deep: true,
-    },
     visible(newVisible) {
       if (newVisible) {
-        this.localSettings = {...this.settings};
         this.errorMessage = "";
       }
     },
@@ -87,10 +66,6 @@ export default {
     handleClose() {
       this.$emit("close");
     },
-    handleSave() {
-      this.$emit("save", this.localSettings);
-    },
-
     async fetchCsrfToken() {
       const r = await fetch(`${API_URL}/csrf-token`, {
         method: "GET",
@@ -226,7 +201,7 @@ export default {
 
 .modal-content {
   background: var(--color-background-mute);
-  border-radius: 8px;
+  border-radius: var(--radius-lg);
   width: 90%;
   max-width: 500px;
   max-height: 80vh;
@@ -273,7 +248,7 @@ export default {
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 6px;
+  border-radius: var(--radius-lg);
   transition: background-color 0.2s ease;
 }
 

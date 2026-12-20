@@ -60,7 +60,7 @@ const goHome = () => {
   text-align: center;
   max-width: 400px;
   padding: 40px;
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   background: white;
   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
 }
@@ -83,7 +83,7 @@ p {
 .session-info {
   background-color: #f8fafc;
   padding: 10px;
-  border-radius: 4px;
+  border-radius: var(--radius-lg);
   margin-bottom: 20px;
 }
 
@@ -96,7 +96,7 @@ p {
 .dashboard-btn, .home-btn {
   padding: 12px 24px;
   border: none;
-  border-radius: 6px;
+  border-radius: var(--radius-lg);
   cursor: pointer;
   font-size: 16px;
   transition: background-color 0.3s ease;

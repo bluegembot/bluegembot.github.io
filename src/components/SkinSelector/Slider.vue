@@ -316,7 +316,7 @@ export default {
   width: 100%;
   padding: 8px;
   border: 1px solid #ccc;
-  border-radius: 4px;
+  border-radius: var(--radius-lg);
 }
 
 .number-input:disabled {
@@ -339,14 +339,14 @@ export default {
   width: 100%;
   height: 4px;
   background-color: #e2e8f0;
-  border-radius: 2px;
+  border-radius: var(--radius-lg);
 }
 
 .slider-fill {
   position: absolute;
   height: 4px;
   background-color: #4CAF50;
-  border-radius: 2px;
+  border-radius: var(--radius-lg);
   transition: opacity 0.2s ease;
 }
 
@@ -374,7 +374,7 @@ export default {
   background: #1f2937;
   color: white;
   padding: 2px 6px;
-  border-radius: 4px;
+  border-radius: var(--radius-lg);
   font-size: 12px;
   white-space: nowrap;
   pointer-events: none;

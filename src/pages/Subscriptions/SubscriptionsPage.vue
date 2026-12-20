@@ -31,7 +31,7 @@
         ]"
     />
 
-    <h2 class="subscription-tiers-title2">SUBSCRIPTION TIERS (click for more)</h2>
+    <h2 class="subscription-tiers-title2">Subscription plans</h2>
 
     <div class="subscription-grid-container">
       <div

@@ -9,32 +9,32 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <title>BlueGemBot | CS2 Skinport & CSFloat Listing Tracker</title>
+    <title>BlueGemBot | CS2 CSFloat Listing Tracker</title>
     <meta
       name="description"
-      content="BlueGemBot is a CS2 skin deal tracker for Skinport and CSFloat. Track blue gem, pattern, and discount opportunities with Discord alerts and fast listing monitoring."
+      content="BlueGemBot is a CS2 skin deal tracker for CSFloat. Track blue gem, pattern, and discount opportunities with Discord alerts and fast listing monitoring."
     >
     <meta
       name="keywords"
-      content="BlueGemBot, bluegembot, blue gem bot, CS2 skin tracker, Skinport tracker, CSFloat tracker, CS2 deals, blue gem skins, sniping bot, skin sniper, skin listing tracker, CS2 skin deals, CS2 market monitor, CS2 skin alerts, blue gem opportunities, pattern tracking, discount tracking"
+      content="BlueGemBot, bluegembot, blue gem bot, CS2 skin tracker, CSFloat tracker, CS2 deals, blue gem skins, sniping bot, skin sniper, skin listing tracker, CS2 skin deals, CS2 market monitor, CS2 skin alerts, blue gem opportunities, pattern tracking, discount tracking"
     >
     <meta name="robots" content="index, follow">
-    <meta name="theme-color" content="#0b1220">
+    <meta name="theme-color" content="#101215">
     <link rel="canonical" href="https://www.bluegembot.com/">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="BlueGemBot">
-    <meta property="og:title" content="BlueGemBot | CS2 Skinport & CSFloat Listing Tracker">
+    <meta property="og:title" content="BlueGemBot | CS2 CSFloat Listing Tracker">
     <meta
       property="og:description"
-      content="Track CS2 skin listings, blue gem opportunities, and discounts from Skinport and CSFloat with BlueGemBot."
+      content="Track CS2 skin listings, blue gem opportunities, and discounts from CSFloat with BlueGemBot."
     >
     <meta property="og:url" content="https://www.bluegembot.com/">
     <meta property="og:image" content="https://www.bluegembot.com/BGBLogo.jpg">
     <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="BlueGemBot | CS2 Skinport & CSFloat Listing Tracker">
+    <meta name="twitter:title" content="BlueGemBot | CS2 CSFloat Listing Tracker">
     <meta
       name="twitter:description"
-      content="BlueGemBot tracks CS2 skin listings, discounts, and blue gem opportunities from Skinport and CSFloat."
+      content="BlueGemBot tracks CS2 skin listings, discounts, and blue gem opportunities from CSFloat."
     >
     <meta name="twitter:image" content="https://www.bluegembot.com/BGBLogo.jpg">
     <script type="application/ld+json">
@@ -62,7 +62,7 @@
             "applicationCategory": "BusinessApplication",
             "operatingSystem": "Web",
             "url": "https://www.bluegembot.com/",
-            "description": "BlueGemBot is a CS2 skin listing tracker for Skinport and CSFloat with Discord alerts and market monitoring."
+            "description": "BlueGemBot is a CS2 skin listing tracker for CSFloat with Discord alerts and market monitoring."
           }
         ]
       }
@@ -71,21 +71,17 @@
   <body>
     <div id="app"></div>
     <noscript>
-      BlueGemBot is a CS2 skin listing tracker for Skinport and CSFloat. Enable JavaScript to use the dashboard, alerts, and live deal monitoring.
+      BlueGemBot is a CS2 skin listing tracker for CSFloat. Enable JavaScript to use the dashboard, alerts, and live deal monitoring.
     </noscript>
     <script>
       if (window.location.hash.startsWith('#/')) {
         const normalizedPath = window.location.hash.slice(1)
         window.history.replaceState(null, '', normalizedPath)
       }
-      // Apply the saved theme before the app mounts to avoid a flash of the wrong mode.
-      // Dark mode is the default when no preference is stored.
-      (function () {
-        var saved = localStorage.getItem('darkMode')
-        var isDark = saved === null ? true : saved === 'true'
-        document.body.classList.toggle('dark-mode', isDark)
-        document.body.classList.toggle('light-mode', !isDark)
-      })()
+      // Dark is the only theme. Keep the .dark-mode class on <body> so
+      // component-scoped `body.dark-mode` overrides continue to apply.
+      document.body.classList.add('dark-mode')
+      document.body.classList.remove('light-mode')
     </script>
     <script type="module" src="/src/main.ts"></script>
   </body>
@@ -93,10 +89,6 @@
 
 <style>
   body {
-    background-color: #f4f7fb;
-  }
-
-  body.dark-mode {
-    background-color: #0b1220;
+    background-color: #101215;
   }
 </style>

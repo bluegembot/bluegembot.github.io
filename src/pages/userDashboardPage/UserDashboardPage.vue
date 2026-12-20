@@ -11,7 +11,7 @@
       ]"
     />
     <main>
-      <h1 class="main-title">Welcome to BGB, {{ username }}!</h1>
+      <h1 class="main-title">{{ username }}’s dashboard</h1>
 
       <!-- Error/Success Message -->
       <p
@@ -27,7 +27,7 @@
       <!-- Subscription Required Error Message -->
       <div v-if="showSubscriptionError" class="subscription-error-message fixed-top-message">
         <div class="subscription-error-content">
-          <div class="error-icon">🔒</div>
+          <div class="error-icon"><LockKeyhole :size="20"/></div>
           <div class="error-text">
             <p><strong>Subscription Required</strong></p>
           </div>
@@ -233,7 +233,7 @@
 
             <template v-else>
               <li class="empty-state">
-                <div class="empty-state-icon">🎯</div>
+                <div class="empty-state-icon"><Crosshair :size="36" color="var(--accent)"/></div>
                 <p class="empty-state-title">No tracked skins yet</p>
                 <p class="empty-state-text">
                   Pick a skin to track and BGB will notify you when a matching deal shows up.
@@ -252,9 +252,7 @@
     <!-- Settings Modal -->
     <SettingsModal
         :visible="isSettingsModalOpen"
-        title="User Settings"
-        description="Configure your tracking preferences:"
-        :settings="userSettings"
+        :enabled="csfloatEnabled"
         :isLoading="isSettingsLoading"
         @close="closeSettingsModal"
         @save="handleSettingsSave"
@@ -265,6 +263,7 @@
 <style src="./UserDashboardPage.css"></style>
 
 <script lang="ts">
+import { Crosshair, LockKeyhole } from '@lucide/vue';
 import { defineComponent } from 'vue';
 import { useUserDashboard } from './UserDashboardPage';
 import SettingsModal from '../../components/UserDashboard/SettingsModal.vue';
@@ -287,7 +286,7 @@ type DashboardSkin = {
 export default defineComponent({
   name: 'UserDashboardPage',
   components: {
-    SettingsModal,
+    Crosshair, LockKeyhole, SettingsModal,
     FloatRangeSlider
   },
   setup() {

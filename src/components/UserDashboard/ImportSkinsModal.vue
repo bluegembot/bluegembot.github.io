@@ -122,7 +122,7 @@ export default {
 
 .modal-content {
   background: var(--color-background-mute);
-  border-radius: 8px;
+  border-radius: var(--radius-lg);
   width: 90%;
   max-width: 600px;
   max-height: 80vh;
@@ -169,7 +169,7 @@ export default {
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 4px;
+  border-radius: var(--radius-lg);
   transition: background-color 0.2s ease;
 }
 
@@ -190,7 +190,7 @@ export default {
 .import-textarea {
   width: 100%;
   border: 1px solid var(--accent-color);
-  border-radius: 8px;
+  border-radius: var(--radius-lg);
   padding: 12px;
   font-family: 'Courier New', monospace;
   font-size: 14px;
@@ -213,7 +213,7 @@ export default {
   background-color: rgba(220, 53, 69, 0.1);
   color: #dc3545;
   border: 1px solid #dc3545;
-  border-radius: 8px;
+  border-radius: var(--radius-lg);
   font-size: 14px;
 }
 
@@ -230,7 +230,7 @@ export default {
   background-color: #6c757d;
   color: white;
   border: none;
-  border-radius: 8px;
+  border-radius: var(--radius-lg);
   cursor: pointer;
   font-size: 14px;
   transition: all 0.2s ease;
@@ -246,7 +246,7 @@ export default {
   background-color: var(--accent-color);
   color: var(--text-light);
   border: none;
-  border-radius: 8px;
+  border-radius: var(--radius-lg);
   cursor: pointer;
   font-size: 14px;
   transition: all 0.2s ease;

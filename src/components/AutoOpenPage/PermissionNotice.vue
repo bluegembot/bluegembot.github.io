@@ -109,7 +109,7 @@ export default {
 .permission-modal {
   background: #fff3cd;
   border: 1px solid #ffeaa7;
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   padding: 2rem;
   margin: 1rem;
   max-width: 600px;
@@ -164,7 +164,7 @@ export default {
 .browser-instructions {
   margin: 1.5rem 0;
   border: 1px solid #ffeaa7;
-  border-radius: 8px;
+  border-radius: var(--radius-lg);
   overflow: hidden;
 }
 
@@ -199,7 +199,7 @@ export default {
   padding: 0.75rem 1rem;
   background-color: #fffbf0;
   border: 1px solid #ffeaa7;
-  border-radius: 6px;
+  border-radius: var(--radius-lg);
   color: #856404;
   text-decoration: none;
   transition: all 0.2s ease;
@@ -224,7 +224,7 @@ export default {
   background-color: #856404;
   color: white;
   border: none;
-  border-radius: 8px;
+  border-radius: var(--radius-lg);
   font-weight: 600;
   font-size: 1rem;
   cursor: pointer;

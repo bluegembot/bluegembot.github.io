@@ -17,8 +17,8 @@
 
         <section>
           <h2>2. Description of Service</h2>
-          <p>BlueGemBot is a Software-as-a-Service (SaaS) Discord bot that provides real-time notifications for Counter-Strike skin listings on Skinport marketplace. The Service operates by:</p>
-          <p>**Disclaimer:** BlueGemBot is not affiliated with, endorsed by, or connected to Skinport GmbH. Skinport is a trademark of Skinport GmbH. We access only publicly available APIs and do not represent or act on behalf of Skinport.</p>
+          <p>BlueGemBot is a Software-as-a-Service (SaaS) Discord bot that provides real-time notifications for Counter-Strike skin listings on CSFloat. The Service operates by:</p>
+          <p><strong>Disclaimer</strong> BlueGemBot is not affiliated with, endorsed by, or connected to CSFloat. We access only publicly available APIs and do not represent or act on behalf of CSFloat.</p>
           <p>**Disclaimer:** BlueGemBot is not affiliated with, endorsed by, or connected to Valve corp/ Steam.</p>
           <ul>
             <li>Connecting to publicly available APIs to retrieve market data</li>
@@ -117,7 +117,7 @@
 
           <h3>6.2 Third-Party Dependencies</h3>
           <ul>
-            <li>Service functionality depends on Discord API and Skinport data availability</li>
+            <li>Service functionality depends on Discord API and CSFloat data availability</li>
             <li>We are not responsible for third-party service outages or limitations</li>
             <li>Service performance may be affected by external API rate limits</li>
           </ul>

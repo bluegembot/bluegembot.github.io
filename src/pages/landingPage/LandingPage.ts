@@ -1,11 +1,12 @@
-import { ref, onMounted, onBeforeUnmount } from 'vue'
+import { isCSFloatUrl } from '@/config/marketplace'
+import { ref, onMounted, computed } from 'vue'
 import { library } from '@fortawesome/fontawesome-svg-core'
-import { faDiscord, faYoutube } from '@fortawesome/free-brands-svg-icons'
+import { faDiscord } from '@fortawesome/free-brands-svg-icons'
 import { API_URL } from '@/config/environment'
 import skinsJson from '@/assets/converted-skins.json'
 import skinPlaceholder from '@/assets/SkinPlaceholder.svg'
 
-library.add(faDiscord, faYoutube)
+library.add(faDiscord)
 
 interface ApiTopDeal {
   source: string
@@ -43,8 +44,6 @@ interface SkinDatasetItem {
   phase?: string
 }
 
-const SKINPORT_AFFILIATE_CODE = 'BGB'
-
 const getImageLookupName = (itemName: string): string => {
   return itemName
     .trim()
@@ -54,40 +53,45 @@ const getImageLookupName = (itemName: string): string => {
     .toLowerCase()
 }
 
-const getImageFromDataset = (skinImageMap: Map<string, string>, itemName: string): string | null => {
+const getImageFromDataset = (
+  skinImageMap: Map<string, string>,
+  itemName: string
+): string | null => {
   return skinImageMap.get(getImageLookupName(itemName)) ?? null
 }
 
-const withSkinportAffiliate = (itemUrl: string): string => {
-  try {
-    const parsedUrl = new URL(itemUrl)
-
-    if (parsedUrl.hostname !== 'skinport.com' && parsedUrl.hostname !== 'www.skinport.com') {
-      return itemUrl
-    }
-
-    parsedUrl.searchParams.set('r', SKINPORT_AFFILIATE_CODE)
-    return parsedUrl.toString()
-  } catch (error) {
-    return itemUrl
-  }
-}
-
 export function initLandingPage() {
-  const pageRoot = ref<HTMLElement | null>(null)
-  const hero = ref<HTMLElement | null>(null)
-  const features = ref<HTMLElement | null>(null)
-  const video = ref<HTMLElement | null>(null)
-  const testimonials = ref<HTMLElement | null>(null)
-  const socials = ref<HTMLElement | null>(null)
-  const observers = ref<IntersectionObserver[]>([])
   const topDeals = ref<TopDeal[]>([])
   const isLoadingDeals = ref(true)
 
-  const formData = ref({
-    name: '',
-    email: '',
-    message: ''
+  const failed = ref(false)
+  const updatedAt = ref('')
+  const sortColumns = [
+    { key: 'itemPrice', label: 'Base price' },
+    { key: 'salePrice', label: 'Deal price' },
+    { key: 'discountPercentage', label: 'Discount' },
+    { key: 'timestamp', label: 'Spotted' }
+  ] as const
+  type SortKey = (typeof sortColumns)[number]['key']
+  const order = ref<SortKey | null>(null)
+  const ascending = ref(false)
+  const sortBy = (key: SortKey) => {
+    ascending.value =
+      order.value === key ? !ascending.value : key === 'salePrice' || key === 'itemPrice'
+    order.value = key
+  }
+  const setMobileOrder = (event: Event) => {
+    const [key, direction] = (event.target as HTMLSelectElement).value.split('-')
+    order.value = sortColumns.find((column) => column.key === key)?.key ?? null
+    ascending.value = direction === 'asc'
+  }
+  const visibleDeals = computed(() => {
+    const rows = topDeals.value.slice()
+    const key = order.value
+    if (!key) return rows
+    const value = (deal: TopDeal) =>
+      key === 'timestamp' ? Date.parse(deal.timestamp || '') || 0 : Math.abs(deal[key])
+    return rows.sort((a, b) => (value(a) - value(b)) * (ascending.value ? 1 : -1))
   })
 
   const skinImageMap = new Map<string, string>(
@@ -100,23 +104,7 @@ export function initLandingPage() {
     return `-${Math.abs(discount).toFixed(1)}%`
   }
 
-  const getDiscountHeatClass = (discount: number): string => {
-    const value = Math.abs(discount)
-
-    if (value >= 30) {
-      return 'heat-blazing'
-    }
-
-    if (value >= 20) {
-      return 'heat-hot'
-    }
-
-    if (value >= 10) {
-      return 'heat-warm'
-    }
-
-    return 'heat-mild'
-  }
+  const formatPrice = (price: number): string => '$' + price.toFixed(2)
 
   const formatSavings = (deal: TopDeal): string => {
     const savings = deal.itemPrice - deal.salePrice
@@ -125,7 +113,7 @@ export function initLandingPage() {
       return ''
     }
 
-    return `Save €${savings.toFixed(2)}`
+    return `Save ${formatPrice(savings)}`
   }
 
   const formatDealDate = (timestamp: string | null): string => {
@@ -139,7 +127,9 @@ export function initLandingPage() {
       return timestamp
     }
 
-    return date.toLocaleDateString()
+    return date.toDateString() === new Date().toDateString()
+      ? date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+      : date.toLocaleDateString([], { month: 'short', day: 'numeric' })
   }
 
   const getConditionFromFloat = (float: number | null): string => {
@@ -166,10 +156,6 @@ export function initLandingPage() {
     return 'Battle-Scarred'
   }
 
-  const formatPrice = (price: number): string => {
-  return `€${price.toFixed(2)}`
-}
-
   const openDeal = (itemUrl: string): void => {
     window.open(itemUrl, '_blank', 'noopener,noreferrer')
   }
@@ -181,6 +167,8 @@ export function initLandingPage() {
   }
 
   const fetchTopDeals = async (): Promise<void> => {
+    isLoadingDeals.value = true
+    failed.value = false
     try {
       const response = await fetch(`${API_URL}/getTopDeals`, {
         method: 'GET',
@@ -193,107 +181,60 @@ export function initLandingPage() {
 
       const data: TopDealsResponse = await response.json()
 
-      topDeals.value = data.topDeals.map((deal) => {
-        return {
-          source: deal.source,
-          externalId: deal.external_id,
-          name: deal.item_name,
-          imageUrl: getImageFromDataset(skinImageMap, deal.item_name),
-          itemUrl: withSkinportAffiliate(deal.item_url),
-          float: deal.float,
-          salePrice: deal.sale_price,
-          itemPrice: deal.item_price,
-          discountPercentage: deal.discount_percentage,
-          timestamp: deal.timestamp ?? null
-        }
-      })
+      topDeals.value = data.topDeals
+        .filter(
+          (deal) => deal.source?.trim().toLowerCase() === 'csfloat' && isCSFloatUrl(deal.item_url)
+        )
+        .map((deal) => {
+          return {
+            source: 'CSFloat',
+            externalId: deal.external_id,
+            name: deal.item_name,
+            imageUrl: getImageFromDataset(skinImageMap, deal.item_name) || deal.item_image_url,
+            itemUrl: deal.item_url,
+            float: deal.float,
+            salePrice: deal.sale_price,
+            itemPrice: deal.item_price,
+            discountPercentage: deal.discount_percentage,
+            // SQLite CURRENT_TIMESTAMP is UTC and has no offset. Preserve ISO timestamps.
+            timestamp:
+              deal.timestamp?.replace(
+                /^(\d{4}-\d{2}-\d{2}) (\d{2}:\d{2}:\d{2}(?:\.\d+)?)$/,
+                '$1T$2Z'
+              ) ?? null
+          }
+        })
 
-      window.localStorage.setItem('topDeals', JSON.stringify(topDeals.value))
+      updatedAt.value = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+      try {
+        window.localStorage.setItem('topDeals', JSON.stringify(topDeals.value))
+      } catch {
+        // Storage can be unavailable even when the listings loaded successfully.
+      }
     } catch (error) {
+      failed.value = true
       console.error('Error fetching top deals:', error)
     } finally {
       isLoadingDeals.value = false
     }
   }
 
-  let scrollRafId: number | null = null
-
-  const handleScroll = (): void => {
-    if (scrollRafId !== null) {
-      return
-    }
-
-    scrollRafId = window.requestAnimationFrame(() => {
-      scrollRafId = null
-
-      const doc = document.documentElement
-      const maxScroll = doc.scrollHeight - doc.clientHeight
-      const progress = maxScroll > 0 ? Math.min(window.scrollY / maxScroll, 1) : 0
-
-      pageRoot.value?.style.setProperty('--scroll-progress', progress.toFixed(4))
-    })
-  }
-
-  onMounted(() => {
-    const sectionRefs = [features.value, video.value, testimonials.value, socials.value]
-
-    const observerOptions: IntersectionObserverInit = {
-      root: null,
-      rootMargin: '0px 0px -40px 0px',
-      threshold: 0.1
-    }
-
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('fade-in')
-          observer.unobserve(entry.target)
-        }
-      })
-    }, observerOptions)
-
-    sectionRefs.forEach((sectionRef) => {
-      if (sectionRef) {
-        observer.observe(sectionRef)
-      }
-    })
-
-    observers.value.push(observer)
-
-    window.addEventListener('scroll', handleScroll, { passive: true })
-    handleScroll()
-
-    fetchTopDeals()
-  })
-
-  onBeforeUnmount(() => {
-    observers.value.forEach((observer) => {
-      observer.disconnect()
-    })
-
-    window.removeEventListener('scroll', handleScroll)
-
-    if (scrollRafId !== null) {
-      window.cancelAnimationFrame(scrollRafId)
-    }
-  })
+  onMounted(fetchTopDeals)
 
   return {
-    pageRoot,
-    hero,
-    features,
-    video,
-    testimonials,
-    socials,
-    formData,
-    observers,
-    topDeals,
+    updatedAt,
+    sortColumns,
+    order,
+    ascending,
+    sortBy,
+    setMobileOrder,
+    failed,
+    visibleDeals,
     isLoadingDeals,
     fetchTopDeals,
     formatPrice,
     formatDiscount,
     formatSavings,
-    getDiscountHeatClass,
     formatDealDate,
     getConditionFromFloat,
     openDeal,

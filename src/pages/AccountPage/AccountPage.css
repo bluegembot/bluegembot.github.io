@@ -1,38 +1,11 @@
-/* REPLACE YOUR ENTIRE AccountPage.css WITH THIS: */
-
-/* Prevent iOS auto-zoom - CRITICAL FOR MOBILE */
-.main-title,
-.upcoming h2,
-.upcoming-list li,
-.subscription-info h3,
-.import-btn,
-.success-message,
-.error-message,
-.fixed-top-message,
-button,
-input,
-textarea {
-    font-size: 16px !important;
-}
-
-/* General Styles */
-body {
-    font-family: Arial, sans-serif;
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    overflow-x: auto; /* Prevent horizontal overflow */
-}
-
-main {
-    padding: 20px;
-    max-width: 1200px;
+.account-page main {
+    padding: 2rem 0;
+    width: var(--layout);
     margin: 0 auto;
 }
 
 .main-title {
-    text-align: center;
-    font-size: 36px !important;
+    text-align: left;
     color: var(--color-heading);
     margin-top: 10px;
     margin-bottom: 20px;
@@ -45,7 +18,7 @@ main {
     left: 50%;
     transform: translateX(-50%);
     padding: 10px 20px;
-    border-radius: 5px;
+    border-radius: var(--radius-lg);
     z-index: 1000;
     font-size: 16px !important;
     max-width: fit-content;
@@ -62,13 +35,13 @@ main {
 
 .upcoming {
     flex: 1;
-    min-width: 300px;
+    min-width: 0;
     padding: 20px;
     background-color: var(--color-background-soft);
     border-radius: var(--radius-lg);
     box-shadow: var(--shadow-md);
     border: 1px solid var(--color-border);
-    border-top: 3px solid var(--accent-color);
+
 }
 
 .upcoming h2 {
@@ -134,7 +107,7 @@ main {
     padding: 8px;
     background: none;
     border: 1px solid var(--color-border);
-    border-radius: 8px;
+    border-radius: var(--radius-lg);
     color: var(--text-gray-light);
     cursor: pointer;
     transition: all 0.2s ease;
@@ -154,7 +127,7 @@ main {
     background-color: var(--accent-color);
     color: var(--text-light);
     border: none;
-    border-radius: 8px;
+    border-radius: var(--radius-lg);
     cursor: pointer;
     font-size: 16px !important;
     transition: all 0.2s ease;
@@ -197,7 +170,7 @@ main {
 
 /* Tablet adjustments */
 @media (max-width: 1024px) {
-    main {
+    .account-page main {
         padding: 15px;
     }
 
@@ -217,7 +190,7 @@ main {
         overflow-x: auto;
     }
 
-    main {
+    .account-page main {
         padding: 10px;
     }
 
@@ -293,7 +266,7 @@ main {
 
 /* Small mobile phones */
 @media (max-width: 480px) {
-    main {
+    .account-page main {
         padding: 8px;
     }
 
@@ -304,7 +277,7 @@ main {
 
     .upcoming {
         padding: 12px;
-        border-radius: 6px;
+        border-radius: var(--radius-lg);
     }
 
     .account-header {
@@ -321,7 +294,7 @@ main {
         padding: 10px 12px;
         font-size: 16px !important;
         gap: 6px;
-        border-radius: 6px;
+        border-radius: var(--radius-lg);
     }
 
     .import-btn svg {
@@ -350,13 +323,13 @@ main {
         right: 8px;
         padding: 8px 12px;
         font-size: 16px !important;
-        border-radius: 4px;
+        border-radius: var(--radius-lg);
     }
 }
 
 /* Very small screens */
 @media (max-width: 360px) {
-    main {
+    .account-page main {
         padding: 5px;
     }
 

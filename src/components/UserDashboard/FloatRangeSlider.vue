@@ -157,7 +157,7 @@ export default defineComponent({
   flex-shrink: 0;
   padding: 6px 8px;
   border: 1px solid var(--color-border);
-  border-radius: 6px;
+  border-radius: var(--radius-lg);
   background-color: var(--color-background);
   color: var(--color-text);
   font-size: 0.9rem;
@@ -178,7 +178,7 @@ export default defineComponent({
   top: 50%;
   transform: translateY(-50%);
   height: 4px;
-  border-radius: 2px;
+  border-radius: var(--radius-lg);
 }
 
 .frs-rail {
@@ -221,7 +221,7 @@ export default defineComponent({
   background: #1f2937;
   color: #fff;
   padding: 2px 6px;
-  border-radius: 4px;
+  border-radius: var(--radius-lg);
   font-size: 12px;
   white-space: nowrap;
   pointer-events: none;

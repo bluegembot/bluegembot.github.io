@@ -1,3 +1,4 @@
+import { CSFLOAT_SOURCE } from '@/config/marketplace';
 //UserDashboardPage.ts
 import {computed, nextTick, onMounted, ref} from "vue";
 import type { ComputedRef, Ref } from "vue";
@@ -119,11 +120,6 @@ interface TrackedSkin {
     };
 }
 
-interface UserSettings {
-    csfloatTracking: boolean; // Enable notifications for new items
-    skinportTracking: boolean; // Auto-sync data with cloud storage
-}
-
 interface UseUserDashboardReturn {
     trackedSkins: Ref<TrackedSkin[]>;
     filteredTrackedSkins: ComputedRef<TrackedSkin[]>;
@@ -136,11 +132,10 @@ interface UseUserDashboardReturn {
     username: Ref<string>;
     isSettingsModalOpen: Ref<boolean>;
     isSettingsLoading: Ref<boolean>;
-    userSettings: Ref<UserSettings>;
+    csfloatEnabled: Ref<boolean>;
     openSettingsModal: () => void;
     closeSettingsModal: () => void;
-    handleSettingsSave: (newSettings: UserSettings) => Promise<void>;
-    applyWantedSourcesPreferences: () => void;
+    handleSettingsSave: () => Promise<void>;
     showSubscriptionError: Ref<boolean>;
     navigateToSubscriptions: () => void;
     validateAndUpdateSkin: (skin: TrackedSkin, field: string) => Promise<void>;
@@ -196,10 +191,9 @@ export function useUserDashboard(): UseUserDashboardReturn {
     const showSubscriptionError: Ref<boolean> = ref(false); // New reactive variable for subscription error
     const isUpdating: Ref<boolean> = ref(false); // Loading state for updating skins
 
-    const userSettings: Ref<UserSettings> = ref({
-        csfloatTracking: false,
-        skinportTracking: false,
-    });
+    // Legacy source 1 includes both markets. Source 2 excludes CSFloat.
+    const source = Number(localStorage.getItem('wantedSources'));
+    const csfloatEnabled = ref(source === 1 || source === CSFLOAT_SOURCE);
 
     const filteredTrackedSkins: ComputedRef<TrackedSkin[]> = computed(() => {
         const query = skinSearchQuery.value.trim().toLowerCase();
@@ -336,14 +330,6 @@ export function useUserDashboard(): UseUserDashboardReturn {
         }
     };
 
-    // Function to apply wantedSources preferences.
-    // Skinport tracking has been retired, so CSFloat is now the only source.
-    // Any stored value (including legacy 1/2 that enabled Skinport) is normalized to CSFloat-only.
-    const applyWantedSourcesPreferences = (): void => {
-        userSettings.value.csfloatTracking = true;
-        userSettings.value.skinportTracking = false;
-    };
-
     const fetchCsrfTokenAndUserConfig = async (): Promise<void> => {
         isLoadingSkins.value = true;
         try {
@@ -354,7 +340,7 @@ export function useUserDashboard(): UseUserDashboardReturn {
 
             if (!configResponse.ok) {
                 throw new Error("Failed to fetch user config");
-            }            
+            }
 
             interface ItemOfInterest {
                 item_of_interest: string;
@@ -365,7 +351,7 @@ export function useUserDashboard(): UseUserDashboardReturn {
                 is_stattrak: boolean;
                 is_souvenir: boolean;
                 phase: string | null;
-            }            
+            }
 
             interface ConfigData {
                 itemsOfInterest: ItemOfInterest[];
@@ -500,12 +486,12 @@ export function useUserDashboard(): UseUserDashboardReturn {
         window.location.href = 'https://bluegembot.github.io/#/subscriptions';
     };
 
-    const handleSettingsSave = async (newSettings: UserSettings): Promise<void> => {
+    const handleSettingsSave = async (): Promise<void> => {
+        if (csfloatEnabled.value || isSettingsLoading.value) return;
         isSettingsLoading.value = true;
 
         try {
-            // Skinport tracking has been retired; CSFloat (value 3) is the only supported source.
-            const wantedSources = 3;
+            const wantedSources = CSFLOAT_SOURCE;
 
             const settingsResponse = await csrfFetch(`${API_URL}/skins/updateWantedSources`, {
                 method: "POST",
@@ -523,6 +509,7 @@ export function useUserDashboard(): UseUserDashboardReturn {
                     return;
                 }
 
+                closeSettingsModal();
                 if (errorData.error === "INVALID_SOURCE_VALUE") {
                     showErrorMessage("Invalid source selection. Please try again.");
                     return;
@@ -532,12 +519,14 @@ export function useUserDashboard(): UseUserDashboardReturn {
                 return;
             }
 
-            userSettings.value = { ...newSettings, csfloatTracking: true, skinportTracking: false };
+            csfloatEnabled.value = true;
+            localStorage.setItem('wantedSources', String(wantedSources));
             errorMessage.value = "Settings saved successfully!";
             messageType.value = "success";
             closeSettingsModal();
             clearErrorMessages();
         } catch (error) {
+            closeSettingsModal();
             console.error("Error saving settings:", error);
             errorMessage.value = "Failed to save settings. Please try again.";
             messageType.value = "error";
@@ -660,7 +649,6 @@ export function useUserDashboard(): UseUserDashboardReturn {
     onMounted(() => {
         username.value = localStorage.getItem('username') || ""; // Get the stored username
         fetchCsrfTokenAndUserConfig();
-        applyWantedSourcesPreferences(); // Apply localStorage preferences
     });
 
     return {
@@ -675,11 +663,10 @@ export function useUserDashboard(): UseUserDashboardReturn {
         username,
         isSettingsModalOpen,
         isSettingsLoading,
-        userSettings,
+        csfloatEnabled,
         openSettingsModal,
         closeSettingsModal,
         handleSettingsSave,
-        applyWantedSourcesPreferences,
         showSubscriptionError,
         navigateToSubscriptions,
         validateAndUpdateSkin,

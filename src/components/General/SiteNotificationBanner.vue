@@ -1,33 +1,33 @@
 <script setup lang="ts">
-import { ref } from 'vue';
+import { ref } from 'vue'
 
-const DISMISS_KEY = 'skinportNoticeDismissed';
+const DISMISS_KEY = 'skinportNoticeDismissed'
 
-const isVisible = ref(sessionStorage.getItem(DISMISS_KEY) !== 'true');
+const isVisible = ref(sessionStorage.getItem(DISMISS_KEY) !== 'true')
 
 function dismiss() {
-  isVisible.value = false;
-  sessionStorage.setItem(DISMISS_KEY, 'true');
+  isVisible.value = false
+  sessionStorage.setItem(DISMISS_KEY, 'true')
 }
 </script>
 
 <template>
   <div v-if="isVisible" class="site-notification-banner" role="alert">
     <span class="site-notification-text">
-      Everyone now has free CSfloat tracking!
-      <br />
+      CSFloat tracking is now free.
       <a
-          class="site-notification-link"
-          href="https://www.youtube.com/watch?v=gY0V50BC3ok"
-          target="_blank"
-          rel="noopener noreferrer"
-      >Check out the update -></a>
+        class="site-notification-link"
+        href="https://www.youtube.com/watch?v=gY0V50BC3ok"
+        target="_blank"
+        rel="noopener noreferrer"
+        >Watch the update ↗</a
+      >
     </span>
     <button
-        class="site-notification-close"
-        type="button"
-        aria-label="Dismiss notification"
-        @click="dismiss"
+      class="site-notification-close"
+      type="button"
+      aria-label="Dismiss notification"
+      @click="dismiss"
     >
       &times;
     </button>
@@ -42,11 +42,11 @@ function dismiss() {
   align-items: center;
   justify-content: center;
   gap: 1rem;
-  padding: 0.75rem 2.5rem;
-  background: linear-gradient(90deg, #92400e, #b45309 40%, #92400e);
+  padding: 7px 36px;
+  background: var(--surface-hi);
   color: #fff;
   text-align: center;
-  font-size: 0.95rem;
+  font-size: 13px;
 }
 
 .site-notification-text {
@@ -55,10 +55,10 @@ function dismiss() {
 
 .site-notification-link {
   display: inline-block;
-  margin-top: 0.25rem;
-  color: #fde047;
+  margin-left: 6px;
+  color: var(--accent);
   font-weight: 700;
-  text-decoration: underline;
+  text-decoration: none;
 }
 
 .site-notification-link:hover {
@@ -67,13 +67,13 @@ function dismiss() {
 
 .site-notification-close {
   position: absolute;
-  right: 0.75rem;
+  right: 2px;
   top: 50%;
   transform: translateY(-50%);
   background: none !important;
   border: none !important;
   color: #fff !important;
-  font-size: 2rem !important;
+  font-size: 22px !important;
   line-height: 1;
   cursor: pointer;
   padding: 0 0.5rem;
@@ -85,8 +85,8 @@ function dismiss() {
 
 @media (max-width: 600px) {
   .site-notification-banner {
-    padding: 0.75rem 2.25rem;
-    font-size: 0.85rem;
+    padding: 6px 26px;
+    font-size: 12px;
   }
 }
 </style>
